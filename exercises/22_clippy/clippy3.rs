@@ -1,10 +1,9 @@
 // Here are some more easy Clippy fixes so you can see its utility 📎
 // TODO: Fix all the Clippy lints.
 
+use std::mem::swap;
 #[rustfmt::skip]
 #[allow(unused_variables, unused_assignments)]
-use std::mem::swap;
-
 fn main() {
     let my_option: Option<&str> = None;
     // Assume that you don't know the value of `my_option`.
