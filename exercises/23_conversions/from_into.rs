@@ -33,18 +33,36 @@ impl Default for Person {
 // 4. If the name is empty, return the default of `Person`.
 // 5. Parse the second element from the split operation into a `u8` as the age.
 // 6. If parsing the age fails, return the default of `Person`.
+
 impl From<&str> for Person {
-    fn from(s: &str) -> Self {}
+    fn from(s: &str) -> Self {
+        let m = s.split(',');
+            let mm = m.clone().count();
+        let mm = 
+    }
 }
 
 fn main() {
     // Use the `from` function.
-    let p1 = Person::from("Mark,20");
-    println!("{p1:?}");
+    let p = Person::default();
+    println!("{p:?}");
+
+    let mut s = "Gruß, Gott".split(',');
+    let m = s.clone().count();
+    let cn = s.next();
+    // s.next();
+    let nn = s.next();
+    if m > 1 {
+        println!("What tha heck! {cn:?}");
+        println!("What tha heck! {nn:?}");
+    }
+
+    // let p1 = Person::from("Mark,20");
+    // println!("{p1:?}");
 
     // Since `From` is implemented for Person, we are able to use `Into`.
-    let p2: Person = "Gerald,70".into();
-    println!("{p2:?}");
+    // let p2: Person = "Gerald,70".into();
+    // println!("{p2:?}");
 }
 
 #[cfg(test)]
