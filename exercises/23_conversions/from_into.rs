@@ -36,13 +36,17 @@ impl Default for Person {
 impl From<&str> for Person {
     fn from(s: &str) -> Self {
         let mut st = s.split(",");
+
         let (Some(name), Some(age), None) = (st.next(), st.next(), st.next())
             else {return Self::default()
         };
+        
         if name.is_empty() { return Self::default()}
+        
         let Ok(age) = age.parse::<u8>() else {
             return Self::default();
         };
+        
         Self {
             name: name.to_string(),
             age
